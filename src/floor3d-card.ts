@@ -2424,13 +2424,15 @@ export class Floor3dCard extends LitElement {
     return level === undefined || !this._displaylevels || this._displaylevels[level] !== false;
   }
 
-  // What follows the levels shown: the boxes of the info type, and the ground, which opens over the
-  // levels under it when only those are shown (a basement under ground_floor_level), so that they can
-  // be seen with the ground around the house (until 2.12.1 all of it hid). A level is under the
-  // ground when the middle of its height is: in 2.11.3 its top had to be, and the stairs or the walls
-  // of a basement that reach a little above the ground kept the ground over it.
+  // What follows the levels shown: the boxes of the info type, the labels of the rooms, and the
+  // ground, which opens over the levels under it when only those are shown (a basement under
+  // ground_floor_level), so that they can be seen with the ground around the house (until 2.12.1
+  // all of it hid). A level is under the ground when the middle of its height is: in 2.11.3 its top
+  // had to be, and the stairs or the walls of a basement that reach a little above the ground kept
+  // the ground over it.
   private _showWithLevels(): void {
     this._texts.showLevels();
+    this._roomMaps.showLevels();
     this._env.followLevels(this._levels, (level) => this._levelShown(level));
   }
 
@@ -2892,6 +2894,7 @@ export class Floor3dCard extends LitElement {
       t: (key, vars) => card._t(key, vars),
       language: () => card._language(),
       num: (value, fallback) => card._num(value, fallback),
+      levelShown: (level) => card._levelShown(level),
       renderMenus: () => card._renderMenus(),
       setMapMode: (mode) => card._setMapMode(mode),
     };

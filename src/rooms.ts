@@ -53,6 +53,7 @@ export interface RoomsHost {
   t(key: string, vars?: { [name: string]: string | number }): string;
   language(): string;
   num(value: unknown, fallback: number): number;
+  levelShown(level: number | undefined): boolean;
   renderMenus(): void;
   setMapMode(mode: string): void; // a map chosen in the menu: the rooms coloured again, the menu drawn again
 }
@@ -421,6 +422,13 @@ export class RoomMaps {
     material.needsUpdate = true;
     const h = 0.04;
     room.label.scale.set((h * width) / 60, h, 1);
-    room.label.visible = true;
+    room.label.visible = this.host.levelShown(room.level);
+  }
+
+  // The labels hide with the level of their room, as its colour does (the copy of its floor).
+  public showLevels(): void {
+    this._views.forEach((room) => {
+      if (room.label) room.label.visible = !!room.labelText && this.host.levelShown(room.level);
+    });
   }
 }
